@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library | Borrowing System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container">
+        
+        <!-- SIDEBAR (Hidden by default until logged in) -->
+        <aside id="sidebar" class="hidden">
+            <div class="logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <h2>SmartLibrary</h2>
+            </div>
+            <nav>
+                <a href="#" class="nav-btn active" data-target="dashboard-section"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="nav-btn" data-target="catalog-section"><i class="fa-solid fa-book"></i> Book Catalog</a>
+                <a href="#" class="nav-btn" data-target="history-section"><i class="fa-solid fa-clock-rotate-left"></i> History & Dues</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <p id="nav-user-name">User Name</p>
+                        <small>Student</small>
+                    </div>
+                </div>
+                <button id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main id="main-content">
+            
+            <!-- AUTHENTICATION SECTION -->
+            <section id="auth-section" class="active-section glass-panel">
+                <div class="auth-box">
+                    <div class="auth-header">
+                        <i class="fa-solid fa-book-open-reader logo-icon"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to manage your library borrows</p>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="primary-btn">Sign In</button>
+                        <p class="switch-auth">New student? <a href="#" id="show-signup">Create an account</a></p>
+                    </form>
+
+                    <form id="signup-form" class="hidden">
+                        <div class="input-group">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="Full Name" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="Email Address" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Password" required>
+                        </div>
+                        <button type="submit" class="primary-btn">Create Account</button>
+                        <p class="switch-auth">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+                    </form>
+                </div>
+            </section>
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard-section" class="hidden">
+                <header class="section-header">
+                    <div>
+                        <h1 id="welcome-msg">Dashboard</h1>
+                        <p>Here's an overview of your library activity.</p>
+                    </div>
+                </header>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-blue"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="stat-info">
+                            <p>Active Borrow</p>
+                            <h3 id="stat-active">0</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-red"><i class="fa-solid fa-money-bill-wave"></i></div>
+                        <div class="stat-info">
+                            <p>Pending Dues (Balance)</p>
+                            <h3 id="stat-balance">$0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-green"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="stat-info">
+                            <p>Total Paid</p>
+                            <h3 id="stat-paid">$0.00</h3>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel">
+                        <div class="stat-icon bg-purple"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <div class="stat-info">
+                            <p>Total Borrows</p>
+                            <h3 id="stat-history">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Borrow Banner -->
+                <div id="active-borrow-banner" class="glass-panel mt-2 hidden">
+                    <div class="banner-header">
+                        <h3><i class="fa-solid fa-book-open-reader"></i> Currently Reading</h3>
+                        <span class="badge" id="ab-status">Active</span>
+                    </div>
+                    <div class="banner-body">
+                        <div>
+                            <h4 id="ab-title">Book Title</h4>
+                            <p id="ab-author">Author Name</p>
+                        </div>
+                        <div class="borrow-details">
+                            <div><small>Borrowed</small><p id="ab-date">2024-01-01</p></div>
+                            <div><small>Due Date</small><p id="ab-due">2024-01-14</p></div>
+                            <div><small>Est. Cost</small><p id="ab-cost">$14.00</p></div>
+                        </div>
+                        <div class="return-action">
+                            <input type="date" id="return-date-input" title="Simulate Return Date">
+                            <button id="return-book-btn" class="primary-btn bg-red">Return Book</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATALOG SECTION -->
+            <section id="catalog-section" class="hidden">
+                <header class="section-header">
+                    <div>
+                        <h1>Book Catalog</h1>
+                        <p>Browse and borrow from our collection of 20 premium books.</p>
+                    </div>
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="book-search" placeholder="Search by title or author...">
+                    </div>
+                </header>
+                <div class="books-grid" id="books-grid">
+                    <!-- Books injected by JS -->
+                </div>
+            </section>
+
+            <!-- HISTORY & PAYMENTS SECTION -->
+            <section id="history-section" class="hidden">
+                <header class="section-header">
+                    <div>
+                        <h1>History & Payments</h1>
+                        <p>View your past reads and manage your dues.</p>
+                    </div>
+                    <button id="pay-dues-btn" class="primary-btn bg-green hidden"><i class="fa-solid fa-credit-card"></i> Pay All Dues</button>
+                </header>
+
+                <div class="tables-container">
+                    <div class="glass-panel table-wrapper">
+                        <h3>Borrowing History</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Borrowed</th>
+                                    <th>Returned</th>
+                                    <th>Penalty</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="glass-panel table-wrapper">
+                        <h3>Payment History</h3>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payments-table-body">
+                                <!-- Injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Borrow Modal -->
+    <div id="borrow-modal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Borrow Book</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <h3 id="modal-book-title">Book Title</h3>
+                <p id="modal-book-author">Author</p>
+                <div class="modal-price-box">
+                    <span id="modal-book-price">$0.00</span> / day
+                </div>
+                
+                <div class="borrow-form-group">
+                    <label>How many days?</label>
+                    <input type="number" id="borrow-days" min="1" max="14" value="7">
+                    <small>Maximum 14 days allowed.</small>
+                </div>
+                
+                <div class="total-estimation">
+                    <span>Estimated Total:</span>
+                    <strong id="borrow-estimated-total">$0.00</strong>
+                </div>
+                
+                <button id="confirm-borrow-btn" class="primary-btn full-width">Confirm Borrow</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[
+  { "title": "The Pragmatic Programmer", "author": "Andrew Hunt", "pricePerDay": 2.00, "groupPricePerDay": 1.50 },
+  { "title": "Clean Code", "author": "Robert C. Martin", "pricePerDay": 2.50, "groupPricePerDay": 2.00 },
+  { "title": "Python Crash Course", "author": "Eric Matthes", "pricePerDay": 1.50, "groupPricePerDay": 1.00 },
+  { "title": "Eloquent JavaScript", "author": "Marijn Haverbeke", "pricePerDay": 1.50, "groupPricePerDay": 1.00 },
+  { "title": "Design Patterns", "author": "Erich Gamma", "pricePerDay": 3.00, "groupPricePerDay": 2.50 },
+  { "title": "Introduction to Algorithms", "author": "Thomas H. Cormen", "pricePerDay": 4.00, "groupPricePerDay": 3.50 },
+  { "title": "Head First Design Patterns", "author": "Eric Freeman", "pricePerDay": 2.00, "groupPricePerDay": 1.50 },
+  { "title": "Cracking the Coding Interview", "author": "Gayle Laakmann McDowell", "pricePerDay": 3.50, "groupPricePerDay": 3.00 },
+  { "title": "You Don't Know JS", "author": "Kyle Simpson", "pricePerDay": 1.50, "groupPricePerDay": 1.00 },
+  { "title": "Grokking Algorithms", "author": "Aditya Bhargava", "pricePerDay": 2.00, "groupPricePerDay": 1.50 },
+  { "title": "Code Complete", "author": "Steve McConnell", "pricePerDay": 3.00, "groupPricePerDay": 2.50 },
+  { "title": "Structure and Interpretation of Computer Programs", "author": "Harold Abelson", "pricePerDay": 2.50, "groupPricePerDay": 2.00 },
+  { "title": "The Mythical Man-Month", "author": "Frederick P. Brooks Jr.", "pricePerDay": 1.50, "groupPricePerDay": 1.00 },
+  { "title": "Refactoring", "author": "Martin Fowler", "pricePerDay": 2.50, "groupPricePerDay": 2.00 },
+  { "title": "Clean Architecture", "author": "Robert C. Martin", "pricePerDay": 2.50, "groupPricePerDay": 2.00 },
+  { "title": "Effective Java", "author": "Joshua Bloch", "pricePerDay": 2.00, "groupPricePerDay": 1.50 },
+  { "title": "The Clean Coder", "author": "Robert C. Martin", "pricePerDay": 2.00, "groupPricePerDay": 1.50 },
+  { "title": "Domain-Driven Design", "author": "Eric Evans", "pricePerDay": 3.50, "groupPricePerDay": 3.00 },
+  { "title": "Designing Data-Intensive Applications", "author": "Martin Kleppmann", "pricePerDay": 4.00, "groupPricePerDay": 3.50 },
+  { "title": "Patterns of Enterprise Application Architecture", "author": "Martin Fowler", "pricePerDay": 3.00, "groupPricePerDay": 2.50 }
+]

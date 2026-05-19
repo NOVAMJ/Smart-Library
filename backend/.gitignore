@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Environment Variables (Keep passwords secret)
+.env
+
+# MacOS hidden files
+.DS_Store
